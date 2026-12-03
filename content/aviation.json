@@ -304,8 +304,7 @@
     "footCar": "Fahrzeugaufbereitung",
     "legal": [
       "Impressum",
-      "Datenschutz",
-      "AGB"
+      "Datenschutz"
     ],
     "expLabel": "Vor dem ersten Slot des Tages",
     "expT1": "Fertig, bevor",
@@ -827,8 +826,7 @@
     "footCar": "Car detailing",
     "legal": [
       "Imprint",
-      "Privacy",
-      "Terms"
+      "Privacy"
     ],
     "expLabel": "Before the first slot of the day",
     "expT1": "Done before",

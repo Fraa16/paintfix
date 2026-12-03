@@ -5,7 +5,7 @@ import { aviation, aviationPageMeta, aviationPagePath, type Locale } from "@/con
 import { aviationPageCopy } from "@/content/aviation-pages";
 import { telHref } from "./ui";
 
-const LEGAL_HREFS = ["/impressum", "/datenschutz", "/agb"];
+const LEGAL_HREFS = ["/impressum", "/datenschutz"];
 
 function ColLabel({ children }: { children: string }) {
   return <p className="mb-3 text-[10px] tracking-[0.3em] text-av-gold uppercase">{children}</p>;

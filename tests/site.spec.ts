@@ -21,7 +21,6 @@ const routes = [
   { path: "/en/aviation/surface-protection", lang: "en", brand: "av" },
   { path: "/impressum", lang: "de", brand: "car" },
   { path: "/datenschutz", lang: "de", brand: "car" },
-  { path: "/agb", lang: "de", brand: "car" },
 ] as const;
 
 const widths = [360, 402, 980, 1440, 1920];

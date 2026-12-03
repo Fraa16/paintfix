@@ -7,7 +7,7 @@ import { siteUrl } from "@/lib/site-url";
 const url = (path: string) => new URL(path, siteUrl).href;
 
 /**
- * sitemap.xml: alle indexierbaren Seiten. Impressum, Datenschutz und AGB fehlen bewusst, solange sie
+ * sitemap.xml: alle indexierbaren Seiten. Impressum und Datenschutz fehlen bewusst, solange sie
  * Platzhalter sind (noindex); mit den echten Texten kommen sie hinzu. Die Seiten je Leistung kommen
  * aus content/leistungen.ts und content/aviation-pages.ts (nur die mit Texten).
  */

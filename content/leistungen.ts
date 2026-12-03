@@ -22,8 +22,8 @@ import { eur } from "@/lib/format";
  * existiert.
  *
  * Fakten: Die Leistungsbeschreibungen hat PaintFix am 24.11.2026 geschickt (wörtlich als `desc` in
- * fahrzeug.json). Die Texte dieser Datei (Einleitung, Anlässe, Ablauf, FAQ) sind Entwürfe von
- * Chatifa auf dieser Grundlage, bis PaintFix sie freigibt. Sie enthalten keine Angaben über die
+ * fahrzeug.json). Die Texte dieser Datei (Einleitung, Anlässe, Ablauf, FAQ) hat Chatifa auf dieser
+ * Grundlage geschrieben; PaintFix hat sie am 03.12.2026 freigegeben. Sie enthalten keine Angaben über die
  * Beschreibungen hinaus; neue Fakten (Einzugsgebiet, Garantien, Zertifikate, Lackschichtdicken-
  * messung) kommen erst nach Bestätigung hinzu.
  */

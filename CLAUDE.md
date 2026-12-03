@@ -19,6 +19,8 @@ Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS v4 · ne
 
 Formulare: Server Actions in `lib/forms/actions.ts`, Regeln in `lib/forms/rules.ts` (Browser und Server, ohne Zod), Zod nur auf dem Server (`lib/forms/schemas.ts`). Mailversand über die Resend-API (`lib/forms/mail.ts`, Umgebungsvariablen siehe `.env.example`); ohne Einrichtung meldet die Produktion einen Fehler mit Telefonnummer, nie einen Scheinerfolg. Spam-Schutz: Honeypot + Mindest-Ausfüllzeit (`components/shared/FormGuard.tsx`), kein Cloudflare Turnstile (Drittanbieter-Request, Regel 10).
 
+Analytics: Vercel Web Analytics (`@vercel/analytics`, cookielos, Skript von der eigenen Domain) in beiden Root-Layouts, nur bei `VERCEL=1`; muss in der Datenschutzerklärung stehen.
+
 Next.js 16 weicht von älteren Versionen ab. Vor neuen APIs die Doku in `node_modules/next/dist/docs/` lesen.
 
 ## Befehle
@@ -28,7 +30,7 @@ Next.js 16 weicht von älteren Versionen ab. Vor neuen APIs die Doku in `node_mo
 ## Struktur
 
 - `app/(de)/layout.tsx` Root-Layout `<html lang="de">`, `app/(en)/layout.tsx` Root-Layout `<html lang="en">` (zwei Root-Layouts, damit `lang` stimmt; Wechsel zwischen ihnen lädt die Seite neu)
-- `app/(de)/(fahrzeug)/` mit eigenem Layout (Header, Footer, Aktionsleiste): `/`, `/leistungen`, `/anfrage`, `/impressum`, `/datenschutz`, `/agb`
+- `app/(de)/(fahrzeug)/` mit eigenem Layout (Header, Footer, Aktionsleiste): `/`, `/leistungen`, `/anfrage`, `/impressum`, `/datenschutz` (keine AGB, Entscheidung 03.12.2026)
 - `app/(de)/aviation/` und `app/(en)/en/aviation/` mit eigenem Layout (`components/aviation/AviationShell.tsx`), Seite aus `components/aviation/AviationPage.tsx`
 - Seiten je Leistung (lokale Suche): `/leistungen/{slug}` (Inhalte `content/leistungen.ts`, Seite `components/fahrzeug/service/ServicePage.tsx`) und `/aviation/{slug}`, `/en/aviation/{slug}` (Slugs `content/aviation-meta.ts`, Texte `content/aviation-pages.ts`, Seite `components/aviation/service/AvServicePage.tsx`). Je Seite ein eigener Ordner mit kurzer `page.tsx`, kein `[slug]`: Mit Cache Components antwortet ein unbekannter Slug sonst beim ersten Aufruf mit 200. Sitemap und Links lesen die Inhalte; ein Test prüft, dass jede Sitemap-Adresse antwortet. Links auf Schwerpunkte über `focusHref()`.
 - Header mit Mega-Menü: `components/fahrzeug/CarHeader.tsx` (Daten `car-menu.ts`, im Layout gebaut) und `components/aviation/shell/AvHeader.tsx` (Daten `av-menu.ts`, in `AviationShell`); Verhalten (Hover-Absicht, Escape, Klick außerhalb, Seitenwechsel) in `components/shared/useDisclosure.ts`. Unter 980 px (Fahrzeug) bzw. 1240 px (Aviation) ein Menü-Panel mit denselben Inhalten; der Aviation-Sprachumschalter steht unter 980 px im Menü.
@@ -77,9 +79,9 @@ Next.js 16 weicht von älteren Versionen ab. Vor neuen APIs die Doku in `node_mo
 - Phase 1 + 2 (Setup, statische Seiten mit UI-Zuständen): umgesetzt
 - Phase 4 (Bewegung: Reveals, Parallaxe, Curtain, Scroll-Szenen, Lenis): umgesetzt
 - Phase 3 (Formular-Versand): umgesetzt, Resend-Konto und Postfächer noch einzurichten
-- Seiten je Leistung (Auftrag 04.11.2026): 4 Fahrzeug-Schwerpunkte, dazu Innenaufbereitung und Keramikversiegelung (24.11.2026, nicht auf der Startseite, `focusMore` in fahrzeug.json), und 3 Aviation-Bereiche (DE/EN) umgesetzt und verlinkt; Texte sind Entwürfe bis zur Freigabe durch PaintFix
+- Seiten je Leistung (Auftrag 04.11.2026): 4 Fahrzeug-Schwerpunkte, dazu Innenaufbereitung und Keramikversiegelung (24.11.2026, nicht auf der Startseite, `focusMore` in fahrzeug.json), und 3 Aviation-Bereiche (DE/EN) umgesetzt und verlinkt; Fahrzeugtexte am 03.12.2026 freigegeben, Aviation-Texte sind Entwürfe bis zur Freigabe
 - Redesign „Licht auf Lack“ (11/2026, vom Kunden gewählt): alle Fahrzeugseiten, Aviation-Typografie und -Hero, Share-Bilder; Bilder sind weiter KI-Platzhalter bis zum Shooting
-- Phase 6: SEO-Grundlagen umgesetzt (Icons, Share-Bilder, Sitemap, robots, Canonicals, hreflang, JSON-LD); Recht und Analytics offen
+- Phase 6: SEO-Grundlagen umgesetzt (Icons, Share-Bilder, Sitemap, robots, Canonicals, hreflang, JSON-LD); Analytics cookielos über Vercel (03.12.2026); Impressum und Datenschutz offen
 - Phase 7 (echte Fotos, Launch): offen
 
 ## Vor jedem PR

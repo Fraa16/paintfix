@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import "../globals.css";
 import { mona, mono, serif } from "../fonts";
 import { siteUrl } from "@/lib/site-url";
@@ -40,6 +41,9 @@ export default function GermanRootLayout({ children }: { children: ReactNode }) 
         />
         <SmoothScroll />
         <Reveals />
+        {/* Vercel Web Analytics: ohne Cookies, Skript von der eigenen Domain (/_vercel/insights), also
+            kein Drittanbieter-Request (Regel 10). Nur in Builds auf Vercel; lokal und in Tests aus. */}
+        {process.env.VERCEL === "1" && <Analytics />}
       </body>
     </html>
   );

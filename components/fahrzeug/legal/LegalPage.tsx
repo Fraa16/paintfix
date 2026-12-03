@@ -36,7 +36,8 @@ export function LegalPage({
   );
 }
 
-/** Hinweis auf noch fehlende Inhalte (README 3: Impressum, Datenschutz, AGB fehlen noch). */
+/** Hinweis auf noch fehlende Inhalte (README 3: Impressum und Datenschutz fehlen noch; AGB gibt es
+ * nicht, Entscheidung 03.12.2026). */
 export function LegalNote({ title, children }: { title: string; children: ReactNode }) {
   return (
     <aside className="border border-car-line p-[clamp(24px,3vw,40px)]">
@@ -57,7 +58,7 @@ export function LegalGrid({ children }: { children: ReactNode }) {
   );
 }
 
-/** Platzhalter-Hinweis mit Kontaktmöglichkeiten daneben (Datenschutz, AGB). */
+/** Platzhalter-Hinweis mit Kontaktmöglichkeiten daneben (Datenschutz). */
 export function LegalContact({ title, children }: { title: string; children: ReactNode }) {
   return (
     <LegalGrid>
