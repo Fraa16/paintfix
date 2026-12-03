@@ -44,3 +44,7 @@ next-env.d.ts
 # playwright
 /test-results/
 /playwright-report/
+
+# Geschäftsausstattung: statische Schriften und Zwischendateien
+/geschaeftsausstattung/build/
+__pycache__/
