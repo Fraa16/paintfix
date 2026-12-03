@@ -1,9 +1,7 @@
-"""Vorschaubilder (PNG) aus den PDFs: auf Endformat beschnitten, nebeneinander, als Entwurf markiert."""
+"""Vorschaubilder (PNG) aus den PDFs: auf Endformat beschnitten, nebeneinander."""
 
 import pymupdf
-from PIL import Image, ImageDraw, ImageFont
-
-import brand as b
+from PIL import Image, ImageDraw
 
 
 def render(pdf, page_no, dpi=300, trim=True, alpha=False):
@@ -16,11 +14,10 @@ def render(pdf, page_no, dpi=300, trim=True, alpha=False):
     return Image.frombytes(mode, (pix.width, pix.height), pix.samples)
 
 
-def sheet(pages, out, note, gap=60, pad=80, bg="#e9e8e4", shadow=True):
-    """Seiten nebeneinander auf neutralem Grund, darunter eine Zeile in Mono."""
-    b.register_fonts()
+def sheet(pages, out, gap=60, pad=80, bg="#e9e8e4", shadow=True):
+    """Seiten nebeneinander auf neutralem Grund."""
     w = sum(p.width for p in pages) + gap * (len(pages) - 1) + 2 * pad
-    h = max(p.height for p in pages) + 2 * pad + 70
+    h = max(p.height for p in pages) + 2 * pad
     img = Image.new("RGB", (w, h), bg)
     draw = ImageDraw.Draw(img)
     x = pad
@@ -29,6 +26,4 @@ def sheet(pages, out, note, gap=60, pad=80, bg="#e9e8e4", shadow=True):
             draw.rectangle([x + 6, pad + 6, x + p.width + 6, pad + p.height + 6], fill="#d4d2cc")
         img.paste(p, (x, pad))
         x += p.width + gap
-    font = ImageFont.truetype(str(b.font_path("Mono")), 26)
-    draw.text((pad, h - pad + 10), note.upper(), font=font, fill="#5e636b")
     img.save(out, optimize=True)

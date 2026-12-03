@@ -16,8 +16,6 @@ import letterhead  # noqa: E402
 import preview  # noqa: E402
 import protocols  # noqa: E402
 
-DRAFT = "Entwurf · Platzhalter: Funktion, E-Mail, Web, QR-Code"
-
 
 def build_cards():
     out = b.OUT / "visitenkarten"
@@ -26,7 +24,7 @@ def build_cards():
         pdf = out / f"visitenkarte-{brand}_85x55_beschnitt-2mm_cmyk.pdf"
         fn(pdf)
         pages = [preview.render(pdf, i, dpi=300) for i in (0, 1)]
-        preview.sheet(pages, out / f"vorschau-visitenkarte-{brand}.png", f"{DRAFT} · Vorderseite / Rückseite")
+        preview.sheet(pages, out / f"vorschau-visitenkarte-{brand}.png")
         print("✓", pdf.relative_to(b.HERE))
 
 
@@ -41,11 +39,7 @@ def build_letterheads():
         demo = tmp / f"beispiel-{division}.pdf"
         letterhead.sample(demo, division)
         pages = [preview.render(demo, 0, dpi=110, trim=False), preview.render(pdf, 1, dpi=110, trim=False)]
-        preview.sheet(
-            pages,
-            out / f"vorschau-briefpapier-{division}.png",
-            "Entwurf · Seite 1 mit Beispielinhalt (grau, setzt Lexware) / Folgeseiten",
-        )
+        preview.sheet(pages, out / f"vorschau-briefpapier-{division}.png")
         logo = tmp / f"logo-{division}.pdf"
         letterhead.logo_pdf(logo, division)
         page = preview.pymupdf.open(str(logo))[0]
@@ -67,7 +61,7 @@ def build_protocols():
         protocols.docx(spec, doc, logo)
         n = preview.pymupdf.open(str(pdf)).page_count
         pages = [preview.render(pdf, i, dpi=90, trim=False) for i in range(n)]
-        preview.sheet(pages, out / f"vorschau-{spec.slug}.png", "Entwurf · Felder zum Ausfüllen am Bildschirm oder ausgedruckt")
+        preview.sheet(pages, out / f"vorschau-{spec.slug}.png")
         print("✓", pdf.relative_to(b.HERE), f"({n} S.) +", doc.name)
 
 
