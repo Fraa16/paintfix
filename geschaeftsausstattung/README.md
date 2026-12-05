@@ -28,6 +28,9 @@ Zahlungsziel, Aviation-Leitsatz).
   Rot.
 - Druck und Versand von 500 Stück gehören zum Auftrag. Bei der Bestellung: 85 × 55 mm, 2 mm
   Beschnitt, beidseitig, PDF so hochladen, wie es ist.
+- **Erst nach dem Umzug drucken:** PaintFix zieht in nächster Zeit um (Stand 05.12.2026), die
+  Anschrift steht auf der Rückseite. Neue Anschrift in `src/daten.py` eintragen und neu erzeugen;
+  Briefpapier und Protokolle ebenso.
 - Die markierte Fläche auf der Rückseite bekommt den QR-Code, sobald die Domain feststeht. Er
   zeigt auf einen kurzen Pfad (z. B. `/karte`), der auf die Startseite weiterleitet: So muss nie
   neu gedruckt werden, wenn sich eine Seite ändert, und die Analytics zählen Besuche von der Karte.

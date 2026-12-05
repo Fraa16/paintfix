@@ -21,6 +21,8 @@ WEB_AUTO = "www.domain.de"
 WEB_AV = "www.domain.de/aviation"
 
 # Firmenanschrift und Rechtsform: von PaintFix bestätigt (05.12.2026, wie im Impressum).
+# PaintFix zieht in nächster Zeit um: Visitenkarten erst mit der neuen Anschrift drucken. Nach dem
+# Umzug hier und in content/site.ts (Website) ändern, dann build.py laufen lassen.
 STRASSE = "Orkotten 43"
 ORT = "48291 Telgte"
 RECHTSFORM = "Einzelunternehmen"

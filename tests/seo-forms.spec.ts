@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { site } from "../content/site";
 
 test.describe("SEO", () => {
   test("robots.txt points to the sitemap, the sitemap lists the indexable pages", async ({
@@ -44,7 +45,7 @@ test.describe("SEO", () => {
         (await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}",
       );
       expect(ld["@type"]).toBe(type);
-      expect(ld.address.streetAddress).toBe("Orkotten 43");
+      expect(ld.address.streetAddress).toBe(site.street);
     });
   }
 });

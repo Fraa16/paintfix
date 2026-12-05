@@ -84,6 +84,7 @@ Next.js 16 weicht von älteren Versionen ab. Vor neuen APIs die Doku in `node_mo
 - Redesign „Licht auf Lack“ (11/2026, vom Kunden gewählt): alle Fahrzeugseiten, Aviation-Typografie und -Hero, Share-Bilder; Bilder sind weiter KI-Platzhalter bis zum Shooting
 - Phase 6: SEO-Grundlagen umgesetzt (Icons, Share-Bilder, Sitemap, robots, Canonicals, hreflang, JSON-LD); Analytics cookielos über Vercel (03.12.2026); Impressum und Datenschutz offen
 - Phase 7 (echte Fotos, Launch): offen
+- Umzug geplant (Stand 05.12.2026): Anschrift nur in `content/site.ts` (Website, auch Aviation) und `geschaeftsausstattung/src/daten.py` ändern; Visitenkarten erst danach drucken
 
 ## Vor jedem PR
 

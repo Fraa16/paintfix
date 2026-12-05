@@ -4,19 +4,29 @@
  * Steuer: PaintFix ist seit Dezember 2026 regelbesteuert (nicht mehr Kleinunternehmer); alle Preise
  * auf der Website verstehen sich inklusive MwSt. Offen ist nur noch, was in `unconfirmed` steht.
  * Aviation-Kontaktdaten stehen in aviation.json (opsPhone, opsMail).
+ *
+ * Anschrift: einzige Quelle für Impressum, Footer, Routen-Link, strukturierte Daten und die
+ * Aviation-Seiten (content/aviation.ts). PaintFix zieht in nächster Zeit um (Stand 05.12.2026):
+ * Bis zum Umzug gilt Orkotten 43, danach hier die neue Anschrift eintragen. Bleibt der Ort nicht
+ * Telgte, ändern sich auch Texte, Seitentitel und Share-Bilder (Suche nach „Telgte“) und der
+ * Firmensitz auf der Aviation-Karte (seatOnMap in aviation-meta.ts).
  */
+const street = "Orkotten 43";
+const postalCode = "48291";
+const city = "Telgte";
+
 export const site = {
   name: "PaintFix",
   owner: "Arian Hassanzadeh",
   legalForm: "Einzelunternehmen",
-  street: "Orkotten 43",
-  postalCode: "48291",
-  city: "Telgte",
+  street,
+  postalCode,
+  city,
   phoneDisplay: "+49 176 60025533",
   phoneHref: "tel:+4917660025533",
   email: "hallo@paintfix.de",
   hoursText: "Nach Terminvereinbarung",
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Orkotten+43+48291+Telgte",
+  mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${street} ${postalCode} ${city}`)}`,
   /** Bis zur Bestätigung durch PaintFix offen. PLATZHALTER: E-Mail kommt mit der Domain. */
   unconfirmed: ["email"] as const,
 } as const;
