@@ -146,6 +146,18 @@ DIVISIONS = {
     "aviation": ("Aviation", AV_GOLD),
 }
 
+# Druckkontrast (Rückmeldung PaintFix 05.12.2026: kleine Schriften und Linien kräftiger).
+# Schreib- und Tabellenlinien statt des hellen Bildschirm-Tokens CAR_LINE, Etiketten in CAR_TEXT.
+CAR_RULE = mix(CAR_INK, CAR_BG, 0.42)
+AV_RULE = mix(AV_NAVY, AV_GOLD_LINE, 0.25)
+RULE_WIDTH = 0.6
+LABEL_SIZE = 6.6
+
+# Logogrößen (Versalhöhe-Basis in pt), nach der Rückmeldung etwa ein Fünftel größer.
+LOGO_CARD = 8.6
+LOGO_LETTER, LOGO_LETTER_NEXT = 12.0, 8.4
+LOGO_FORM, LOGO_FORM_NEXT = 10.2, 7.8
+
 
 def logo_width(size: float, division: str | None) -> float:
     register_fonts()

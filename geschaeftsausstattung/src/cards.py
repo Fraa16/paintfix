@@ -52,7 +52,7 @@ def _contact(c, x, y_top, rows, label: b.Color, value: b.Color, value_font="PF-R
     y = y_top
     for k, v in rows:
         px, py = _xy(x, y)
-        b.mono_label(c, px, py, k, 5.2, label.print())
+        b.mono_label(c, px, py, k, 5.8, label.print())
         b.text(c, px, py - b.mm(3.0), v, value_font, 7.0, value.print())
         y -= 7.0
 
@@ -77,12 +77,12 @@ def automotive(path):
     c.rect(hx, hy, b.mm(1.4), b.mm(1.4), stroke=0, fill=1)
 
     px, py = _xy(SAFE, H - SAFE - 2.0)
-    b.mono_label(c, px, py, d.UNTERZEILE_AUTO, 5.2, b.CAR_ON_INK_MUTED.print())
+    b.mono_label(c, px, py, d.UNTERZEILE_AUTO, 5.8, b.CAR_ON_INK_MUTED.print())
     for i, line in enumerate(d.CLAIM_AUTO):
         px, py = _xy(SAFE, 30.0 - i * 6.4)
         b.text(c, px, py, line, "PF-SemiBold", 17, b.CAR_ON_INK.print(), tracking=-0.4)
     lx, ly = _xy(SAFE, SAFE + 2.2)
-    b.draw_logo(c, lx, ly, 7.2, b.CAR_ON_INK, b.CAR_INK, "automotive", cmyk=True)
+    b.draw_logo(c, lx, ly, b.LOGO_CARD, b.CAR_ON_INK, b.CAR_INK, "automotive", cmyk=True)
     c.showPage()
 
     # Rückseite
@@ -91,7 +91,7 @@ def automotive(path):
     px, py = _xy(SAFE, H - SAFE - 4.2)
     b.text(c, px, py, d.NAME, "PF-SemiBold", 11.5, b.CAR_INK.print(), tracking=-0.15)
     px, py = _xy(SAFE, H - SAFE - 8.6)
-    b.mono_label(c, px, py, d.FUNKTION_AUTO, 5.2, b.CAR_MUTED.print())
+    b.mono_label(c, px, py, d.FUNKTION_AUTO, 5.8, b.CAR_MUTED.print())
     _contact(
         c,
         SAFE,
@@ -101,7 +101,7 @@ def automotive(path):
         b.CAR_INK,
     )
     px, py = _xy(SAFE, SAFE)
-    b.text(c, px, py, f"PaintFix · {d.STRASSE} · {d.ORT}", "PF-Regular", 6.0, b.CAR_TEXT.print())
+    b.text(c, px, py, f"PaintFix · {d.STRASSE} · {d.ORT}", "PF-Regular", 6.4, b.CAR_TEXT.print())
     mx, my = _xy(W - SAFE - 4.0, H - SAFE - 4.0)
     b.draw_mark(c, mx, my, b.mm(4.0), b.CAR_INK, b.CAR_RED, cmyk=True)
     _qr_placeholder(c, W - SAFE - 18.0, SAFE, 18.0, b.CAR_MUTED, b.CAR_MUTED)
@@ -119,7 +119,7 @@ def aviation(path):
     _page(c)
     _fill(c, b.AV_NAVY)
     px, py = _xy(SAFE, H - SAFE - 2.0)
-    b.mono_label(c, px, py, d.UNTERZEILE_AV, 5.2, b.AV_GOLD.print())
+    b.mono_label(c, px, py, d.UNTERZEILE_AV, 5.8, b.AV_GOLD.print())
     first, accent = d.CLAIM_AV
     px, py = _xy(SAFE, 30.0)
     b.text(c, px, py, first, "Serif", 18, b.AV_CREAM.print())
@@ -131,7 +131,7 @@ def aviation(path):
     x2, _ = _xy(W - SAFE, 13.0)
     c.line(x1, y1, x2, y1)
     lx, ly = _xy(SAFE, SAFE + 2.2)
-    b.draw_logo(c, lx, ly, 7.2, b.AV_CREAM, b.AV_NAVY, "aviation", cmyk=True)
+    b.draw_logo(c, lx, ly, b.LOGO_CARD, b.AV_CREAM, b.AV_NAVY, "aviation", cmyk=True)
     c.showPage()
 
     # Rückseite
@@ -140,7 +140,7 @@ def aviation(path):
     px, py = _xy(SAFE, H - SAFE - 4.6)
     b.text(c, px, py, d.NAME, "Serif", 14, b.AV_NAVY.print())
     px, py = _xy(SAFE, H - SAFE - 8.8)
-    b.mono_label(c, px, py, d.FUNKTION_AV, 5.2, b.AV_GOLD_TEXT.print())
+    b.mono_label(c, px, py, d.FUNKTION_AV, 5.8, b.AV_GOLD_TEXT.print())
     _contact(
         c,
         SAFE,
@@ -150,7 +150,7 @@ def aviation(path):
         b.AV_NAVY,
     )
     px, py = _xy(SAFE, SAFE)
-    b.text(c, px, py, f"PaintFix Aviation · {d.STRASSE} · {d.ORT}", "PF-Regular", 6.0, b.AV_MUTED.print())
+    b.text(c, px, py, f"PaintFix Aviation · {d.STRASSE} · {d.ORT}", "PF-Regular", 6.4, b.AV_MUTED.print())
     mx, my = _xy(W - SAFE - 4.0, H - SAFE - 4.0)
     b.draw_mark(c, mx, my, b.mm(4.0), b.AV_NAVY, b.AV_GOLD, cmyk=True)
     _qr_placeholder(c, W - SAFE - 18.0, SAFE, 18.0, b.AV_GOLD_LINE, b.AV_MUTED)

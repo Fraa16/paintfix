@@ -3,16 +3,21 @@
 Auftrag 2026-10-03 (Chatifa für PaintFix, Auftragsdatum 04.11.2026). Gehört nicht zur Website;
 liegt nur im selben Repository, damit Schriften, Farben und Leistungsnamen dieselbe Quelle haben.
 
-**Stand 03.12.2026: Entwürfe.** Alle Angaben stehen in `src/daten.py`; Platzhalter sind dort
-markiert (Funktion, E-Mail, Web, offizielle Anschrift, Freigabe des Leitsatzes).
+**Stand 05.12.2026: Version 2, überarbeitet nach der Rückmeldung von PaintFix.** Das
+Erscheinungsbild bleibt. Neu: Rechnungsmuster mit Umsatzsteuer, größeres Logo, kräftigere Linien
+und kleine Schriften, Fahrzeugskizze und neue Felder in den Protokollen, echte Unterschriftsfelder,
+anklickbare Kontrollkästchen auch in Word, bearbeitbare Originale. Alle Angaben stehen in
+`src/daten.py`; Platzhalter sind dort markiert (E-Mail, Web, Steuernummer, USt-IdNr., Bank,
+Zahlungsziel, Aviation-Leitsatz).
 
 ## Inhalt von `out/`
 
-| Ordner                 | Dateien                                                     | Verwendung                  |
-| ---------------------- | ----------------------------------------------------------- | --------------------------- |
-| `visitenkarten/`       | je Marke eine PDF (Vorder- und Rückseite), Vorschau-PNG     | an die Druckerei            |
-| `briefpapier-lexware/` | je Marke eine zweiseitige A4-PDF, Logo-PNG, Vorschau-PNG    | in Lexware Office hochladen |
-| `protokolle/`          | 3 Protokolle als ausfüllbare PDF und als Word, Vorschau-PNG | im Betrieb                  |
+| Ordner                 | Dateien                                                                  | Verwendung                  |
+| ---------------------- | ------------------------------------------------------------------------ | --------------------------- |
+| `visitenkarten/`       | je Marke eine PDF (Vorder- und Rückseite), Vorschau-PNG                  | an die Druckerei            |
+| `briefpapier-lexware/` | je Marke Briefpapier-PDF, Logo-PNG, Rechnungsmuster-PDF, Vorschau-PNG    | in Lexware Office           |
+| `protokolle/`          | 3 Protokolle als ausfüllbare PDF und als Word, Vorschau-PNG              | im Betrieb                  |
+| `originale/`           | Visitenkarten und Briefpapier als SVG, Logos (SVG, PDF), Schriften (TTF) | zum Bearbeiten, für Grafiker |
 
 ## Visitenkarten
 
@@ -26,6 +31,8 @@ markiert (Funktion, E-Mail, Web, offizielle Anschrift, Freigabe des Leitsatzes).
 - Die markierte Fläche auf der Rückseite bekommt den QR-Code, sobald die Domain feststeht. Er
   zeigt auf einen kurzen Pfad (z. B. `/karte`), der auf die Startseite weiterleitet: So muss nie
   neu gedruckt werden, wenn sich eine Seite ändert, und die Analytics zählen Besuche von der Karte.
+- Leitsatz Automotive „Perfektion liegt im Detail.“ (festgelegt 05.12.2026). Der Aviation-Leitsatz
+  folgt der Website und ist offen; vor dem Druck der Aviation-Karte ersetzen.
 
 ## Briefpapier für Lexware Office
 
@@ -43,21 +50,77 @@ Laut Lexware-Hilfe („Rechnungsvorlage: Firmenlogo und Briefpapier anpassen“,
   E-Rechnungen. Lexware: PNG oder JPEG, max. 800 × 230 px, max. 2 MB.
 - Layouts: Versionen M und L erlauben 2 Drucklayouts, ab XL bis zu 9. Für zwei Marken reichen 2,
   solange beide Layouts auch für E-Rechnungen taugen; sonst XL. Mit dem Lexware-Zugang prüfen.
-- Der Hinweis „Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.“ gehört auf jede Rechnung (als
-  Textbaustein in Lexware), nicht auf die Website.
+
+## Rechnungen
+
+PaintFix ist seit 12/2026 regelbesteuert. Der Hinweis nach § 19 UStG (Kleinunternehmer) entfällt
+und darf nicht mehr auf Rechnungen stehen. Die Rechnungsmuster (`rechnungsmuster-*.pdf`) zeigen
+den Aufbau; Lexware erzeugt die Rechnungen selbst.
+
+**Pflichtangaben** (§ 14 Abs. 4 UStG), im Muster enthalten: Name und Anschrift von PaintFix und
+Kunde, Steuernummer **oder** USt-IdNr., Rechnungsdatum, fortlaufende Rechnungsnummer, Menge und
+Art der Leistung, Leistungsdatum, Nettobetrag, Steuersatz und Steuerbetrag (19 %), Gesamtbetrag.
+Dazu das Zahlungsziel. Die Website nennt Bruttopreise; auf der Rechnung steht z. B. Lackkorrektur
+einstufig, Limousine & Kombi: 293,28 € netto + 55,72 € MwSt. = 349,00 €.
+
+**In Lexware einrichten:** Steuernummer und USt-IdNr. in den Firmendaten, Besteuerung
+„Regelbesteuerung“, Zahlungsbedingungen mit Zahlungsziel, Bankverbindung. Steuernummer, USt-IdNr.,
+Bank und Zahlungsziel sind noch Platzhalter (`src/daten.py`). Vor der ersten Rechnung mit dem
+Steuerberater abstimmen.
+
+**Nummernkreise:** Lexware vergibt je Belegart einen Nummernkreis mit einem Kürzel von bis zu zwei
+Zeichen; als Platzhalter gibt es nur `{JJJJ}`, `{JJ}` und `{MM}` (Lexware-Hilfe, Artikel 548053
+und 548680). Vorschlag für getrennte Kreise: `FZ-2026-0001` (Automotive) und `AV-2026-0001`
+(Aviation). Ob Lexware **zwei** Rechnungs-Nummernkreise in einem Konto führt, steht nicht in der
+Hilfe: beim Lexware-Support fragen. Geht es nicht, ist ein gemeinsamer Kreis für beide Marken
+rechtlich in Ordnung (fortlaufend und eindeutig); die Marke erkennt man am Drucklayout.
+
+**Aviation zweisprachig:** Titel, Einleitung, Positionen und Schlusstext schreibt man in Lexware
+frei, also auch zweisprachig (wie im Muster). Die festen Beschriftungen (Rechnungsnr., Menge,
+Summen) setzt Lexware in einer Sprache: Deutsch, ab Version XL auch Englisch (Lexware, „Rechnungen
+auf Englisch schreiben“). Zweisprachige feste Beschriftungen sind nicht dokumentiert; Alternative:
+je Kunde ein deutsches oder englisches Layout. Für Aviation-Kunden im Ausland (Reverse-Charge oder
+Steuerbefreiung) die Rechnungstexte mit dem Steuerberater festlegen.
 
 ## Protokolle
 
-1. **Fahrzeugannahme und Übergabe** (2 Seiten): Auftrag, Kunde, Fahrzeug, Leistungen, Festpreis,
-   Zustand bei Annahme, Fotoprotokoll, Unterschriften bei Annahme und Übergabe.
-2. **Leasing-Check und Zustandsbericht** (1 Seite): Befunde mit Einstufung Gebrauchsspur oder
-   Schaden, Empfehlung, Festpreis je Position, Freigabe.
-3. **Arbeitsbericht · Work report** (1 Seite, Deutsch und Englisch): Luftfahrzeug, Zeitfenster,
-   Checkliste der Leistungen, Befunde an die Technik, Fertigmeldung an Ops, Freigabe.
+1. **Fahrzeugannahme und Übergabe** (3 Seiten): Auftrag, Kunde, Fahrzeug mit FIN (17 Kästchen),
+   Tank-/Akkustand und Kontrollleuchten, Leistungen und Zusatzleistungen, Festpreis inkl. MwSt.,
+   Kundenwünsche. Seite 2: Fahrzeugskizze, 10 Befunde, Fotoprotokoll, Unterschriften bei Annahme.
+   Seite 3: Übergabe mit Arbeiten, Abweichungen, Beanstandungen, Endbetrag, Pflegehinweisen.
+2. **Leasing-Check und Zustandsbericht** (2 Seiten): Kunde und Fahrzeug wie oben, Leasingdaten,
+   Fahrzeugskizze, Kundenwünsche, 16 Befunde mit Einstufung Gebrauchsspur oder Schaden und
+   Festpreis inkl. MwSt., Freigabe durch den Kunden, Unterschriften.
+3. **Arbeitsbericht · Work report** (2 Seiten, Deutsch und Englisch): Auftrags-Nr., Betreiber,
+   Muster, Kennzeichen, Seriennummer (MSN), Vorschäden vor Beginn, Checkliste der Leistungen,
+   Personal und Arbeitszeit, Material mit Artikel- und Chargennummer, Befunde an die Technik,
+   FOD-Kontrolle, Endkontrolle, Abschluss der Arbeiten (UTC). Hinweis im Bericht: keine technische
+   Freigabe des Luftfahrzeugs, ersetzt keine Freigabebescheinigung (CRS).
 
-Die PDFs sind ausfüllbar (am Bildschirm oder ausgedruckt). Die Word-Dateien nutzen Arial, weil
-die Markenschriften auf fremden Rechnern fehlen. Leistungsnamen kommen aus `content/` der Website.
-Inhalte und Felder sind ein Vorschlag, bis PaintFix sie freigibt.
+**Ausfüllen am Bildschirm**
+
+- PDF: Textfelder, anklickbare Kontrollkästchen und Unterschriftsfelder. Unterschreiben in Adobe
+  Acrobat Reader per Klick ins Feld (digitale ID) oder mit „Ausfüllen und unterschreiben“, in
+  Apple Vorschau mit dem Werkzeug „Signatur“. Schäden in der Skizze mit dem Zeichen- oder
+  Kommentarwerkzeug der PDF-App markieren. Ausgedruckt bleiben Linien und Kästchen sichtbar.
+- Word: Kontrollkästchen per Klick (Word 2010 oder neuer), Unterschrift als Bild in das Bildfeld
+  einfügen, Text direkt in die Tabellenzellen schreiben. Arial, weil die Markenschriften auf
+  fremden Rechnern fehlen. Darstellung in LibreOffice geprüft.
+
+Leistungsnamen kommen aus `content/` der Website. Inhalte und Felder sind ein Vorschlag, bis
+PaintFix sie freigibt.
+
+## Originale zum Bearbeiten
+
+`out/originale/`: Visitenkarten und Briefpapier als SVG (Text bleibt Text, öffnet in Illustrator,
+Affinity, Inkscape, Figma), Logos je Marke für helle und dunkle Flächen als SVG und PDF (Schrift in
+Pfade umgewandelt, braucht keine Schrift), dazu die Schriften als TTF mit Lizenz (SIL Open Font
+License 1.1). Vor dem Öffnen der SVGs die Schriften installieren. Die SVGs sind RGB; für den
+Druck der Visitenkarten gilt die CMYK-PDF. Quelle aller Dateien sind die Skripte in `src/`: Wer
+Texte ändert, ändert `src/daten.py` und erzeugt neu.
+
+Mona Sans heißt in den Dateien „PaintFix PF-…“, weil die Lizenz den Namen „Mona Sans“ für
+geänderte Fassungen reserviert (hier: feste Schnitte aus der variablen Schrift).
 
 ## Neu erzeugen
 

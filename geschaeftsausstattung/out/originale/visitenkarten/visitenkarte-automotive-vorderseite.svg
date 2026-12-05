@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="252.2835" height="167.2441" viewBox="0 0 252.2835 167.2441">
+<path transform="matrix(1,0,0,-1,0,167.2441)" d="M0 0H252.2835V167.2441H0Z" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,167.2441)" d="M174.3307 0H252.28347V167.2441H174.3307Z" fill="#1d2024" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,167.2441)" stroke-width=".35" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#ffffff" d="M174.3307 0V167.2441"/>
+<path transform="matrix(1,0,0,-1,0,167.2441)" d="M172.3465 102.3307H176.315V106.29921H172.3465Z" fill="#ffffff" fill-rule="evenodd"/>
+<text fill="#bdc1c8" xml:space="preserve" transform="matrix(1 0 -0 1 0 167.2441)" font-size="5.8" font-family="PaintFix Mono"><tspan y="-144.5669" x="17.00787 20.83587 24.663872 28.491873 32.319875 36.147874 39.975873 43.80387 47.63187 51.45987 55.28787 59.115869 62.943868 66.771869 70.59987 74.42787 78.255878 82.08388 85.91188 89.73988 93.56789 97.39589 101.22389 105.051898 108.8799 112.7079 116.535907 120.36391 124.19191">FAHRZEUGAUFBEREITUNG &#x00b7; TELGTE</tspan></text>
+<text fill="#ffffff" xml:space="preserve" transform="matrix(1 0 -0 1 0 167.2441)" font-size="17" font-family="PaintFix PF-SemiBold" font-weight="bold"><tspan y="-90.70866" x="17.00787 27.94687 37.08387 43.34787 48.81287 57.94987 67.61387 73.826869 77.84686 87.646869">Perfektion</tspan></text>
+<text fill="#ffffff" xml:space="preserve" transform="matrix(1 0 -0 1 0 167.2441)" font-size="17" font-family="PaintFix PF-SemiBold" font-weight="bold"><tspan y="-72.56693" x="17.00787 21.02787 25.04787 34.18487 44.13787 50.350873 53.65687 57.676874 73.74988 77.05588 89.405879 98.54288 104.755878 115.01488 119.03488 123.054889">liegt im Detail.</tspan></text>
+<path transform="matrix(1,0,0,-1,0,167.2441)" d="M17.00787 17.65409H28.18787V28.834092H17.00787Z" fill="#ffffff" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,167.2441)" d="M23.62987 17.65409H28.18787V22.212092H23.62987Z" fill="#c45235" fill-rule="evenodd"/>
+<text fill="#ffffff" xml:space="preserve" transform="matrix(1 0 -0 1 0 167.2441)" font-size="8.6" font-family="PaintFix PF-Logo"><tspan y="-20.10939" x="34.20787 41.07067 48.99987 52.03567 60.02507 66.440677 72.73587 75.77167">PAINTFIX</tspan></text>
+<path transform="matrix(1,0,0,-1,0,167.2441)" stroke-width=".5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#77787b" d="M88.85227 19.15909V27.32909"/>
+<text fill="#ffffff" xml:space="preserve" transform="matrix(1 0 -0 1 0 167.2441)" font-size="5.074" font-family="PaintFix PF-Medium"><tspan y="-21.39462" x="95.37227 100.52745 105.75874 110.41667 116.02852 122.12239 127.73424 132.39217 135.26912 140.46489">AUTOMOTIVE</tspan></text>
+</svg>

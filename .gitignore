@@ -48,3 +48,6 @@ next-env.d.ts
 # Geschäftsausstattung: statische Schriften und Zwischendateien
 /geschaeftsausstattung/build/
 __pycache__/
+
+# python (Geschäftsausstattung)
+/.venv/

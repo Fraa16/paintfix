@@ -7,6 +7,10 @@ from PIL import Image, ImageDraw
 def render(pdf, page_no, dpi=300, trim=True, alpha=False):
     doc = pymupdf.open(str(pdf))
     page = doc[page_no]
+    # Leere Signaturfelder zeichnet MuPDF mit einem „SIGN“-Hinweis, andere Programme nicht.
+    for w in list(page.widgets()):
+        if w.field_type == pymupdf.PDF_WIDGET_TYPE_SIGNATURE:
+            page.delete_widget(w)
     if trim:
         page.set_cropbox(page.trimbox)
     pix = page.get_pixmap(dpi=dpi, alpha=alpha)
