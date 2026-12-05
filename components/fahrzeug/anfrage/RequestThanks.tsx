@@ -76,7 +76,7 @@ export function RequestThanks({
         </ul>
         {estimate.lines.length > 0 && (
           <p className="flex justify-between gap-4 py-5 text-[17px] font-semibold">
-            <span>Richtpreis für {classLabel}</span>
+            <span>Richtpreis für {classLabel}, inkl. MwSt.</span>
             <span>{fromPrice(estimate.sum)}</span>
           </p>
         )}

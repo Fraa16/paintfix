@@ -13,7 +13,7 @@ export const carConfirmation = {
     "vielen Dank für Ihre Anfrage. Wir melden uns innerhalb eines Werktags mit Terminvorschlägen. Den Festpreis nennen wir Ihnen nach einer kostenlosen Begutachtung.",
   selection: "Ihre Auswahl",
   vehicleClass: "Fahrzeugklasse",
-  estimate: "Richtpreis",
+  estimate: "Richtpreis inkl. MwSt.",
   questions: "Bei Fragen erreichen Sie uns unter",
   signature: "PaintFix",
 };

@@ -8,9 +8,9 @@
       "short": "Handwäsche, Felgen, Scheiben",
       "dur": "ca. 1 Tag",
       "p": [
-        89,
-        109,
-        129
+        99,
+        119,
+        149
       ],
       "desc": "Professionelle Vorwäsche mit Reinigungsschaum, lackschonende Handwäsche, Felgen- und Reifenreinigung, Entfernung von Flugrost, Teer und Insektenrückständen sowie Reinigung und Pflege sämtlicher zugänglicher Außenflächen. Eine Versiegelung ist nicht enthalten, Sie bekommen sie auf Wunsch gegen Aufpreis.",
       "incl": [
@@ -29,9 +29,9 @@
       "short": "Innenreinigung, Polster, Leder",
       "dur": "ca. 1 Tag",
       "p": [
-        119,
-        139,
-        169
+        149,
+        179,
+        219
       ],
       "desc": "Gründliches Aussaugen, Tiefenreinigung von Polstern und Teppichen, Lederreinigung und Lederpflege, Fleckenentfernung sowie Reinigung und Pflege von Armaturen, Kunststoffen, Türverkleidungen, Scheiben und schwer zugänglichen Bereichen.",
       "incl": [
@@ -51,14 +51,19 @@
       "short": "Lackreinigung, Maschinenpolitur",
       "dur": "ca. 2 Tage",
       "p": [
-        249,
         299,
-        349
+        349,
+        449
+      ],
+      "pMulti": [
+        499,
+        599,
+        699
       ],
       "desc": "Ein-, zwei- oder dreistufige Fahrzeugpolitur zur Reduzierung von Kratzern, Hologrammen, Waschspuren und matten Lackstellen sowie zur Wiederherstellung von Tiefenglanz und Farbtiefe. Eine Versiegelung, die das Ergebnis schützt, ist nicht enthalten und kostet extra.",
       "incl": [
         "Ein-, zwei- oder dreistufige Politur",
-        "Einstufig im Grundpreis, mehrstufig auf Anfrage",
+        "Einstufig im Grundpreis, mehrstufig mit eigenem Preis",
         "Weniger Kratzer und Hologramme",
         "Weniger Waschspuren und matte Stellen",
         "Tiefenglanz und Farbtiefe"
@@ -69,17 +74,17 @@
       "img2": "img/car-keramik.webp",
       "no": "04",
       "name": "Keramikversiegelung",
-      "short": "Lackkorrektur, Keramikschutz",
+      "short": "Einstufige Politur, Keramikschutz",
       "dur": "ca. 3 Tage",
       "p": [
-        590,
-        690,
-        790
+        790,
+        890,
+        1090
       ],
-      "desc": "Gründliche Vorbereitung und Entfettung der Lackoberfläche, bedarfsgerechte Lackkorrektur und professionelles Auftragen einer keramischen Schutzbeschichtung mit einer produktabhängigen Standzeit von bis zu einem, zwei oder drei Jahren für intensiven Tiefenglanz, wasserabweisende Eigenschaften und langfristigen Lackschutz.",
+      "desc": "Gründliche Vorbereitung und Entfettung der Lackoberfläche, einstufige Politur und professionelles Auftragen einer keramischen Schutzbeschichtung mit einer produktabhängigen Standzeit von bis zu einem, zwei oder drei Jahren für intensiven Tiefenglanz, wasserabweisende Eigenschaften und langfristigen Lackschutz.",
       "incl": [
         "Vorbereitung und Entfettung des Lacks",
-        "Lackkorrektur nach Bedarf",
+        "Einstufige Politur inklusive",
         "Keramische Schutzbeschichtung",
         "Standzeit je nach Produkt 1, 2 oder 3 Jahre",
         "Tiefenglanz, wasserabweisender Lack"
@@ -101,32 +106,32 @@
     }
   ],
   "comboPrice": [
-    189,
     229,
-    269
+    279,
+    329
   ],
   "extras": [
     {
       "name": "Tierhaarentfernung",
-      "price": "ab 29 €"
-    },
-    {
-      "name": "Motorraumreinigung",
       "price": "ab 39 €"
     },
     {
-      "name": "Ozonbehandlung gegen Gerüche",
-      "price": "ab 49 €"
+      "name": "Motorraumreinigung",
+      "price": "ab 59 €"
     },
     {
-      "name": "Scheinwerferaufbereitung",
-      "price": "ab 59 €"
+      "name": "Ozonbehandlung gegen Gerüche",
+      "price": "ab 89 €"
+    },
+    {
+      "name": "Leasing-Check",
+      "price": "ab 49 €"
     }
   ],
   "faq": [
     {
       "q": "Warum steht bei den Preisen „ab“?",
-      "a": "Die Preise gelten für ein Fahrzeug in normalem Zustand. Starke Verschmutzung oder tiefere Kratzer bedeuten mehr Arbeit. Deshalb sehen wir uns Ihr Fahrzeug vorher kostenlos an und nennen Ihnen einen Festpreis. Mehrkosten gibt es nur mit Ihrer Zustimmung."
+      "a": "Alle Preise verstehen sich inklusive Mehrwertsteuer und gelten für ein Fahrzeug in normalem Zustand. Starke Verschmutzung oder tiefere Kratzer bedeuten mehr Arbeit. Deshalb sehen wir uns Ihr Fahrzeug vorher kostenlos an und nennen Ihnen einen Festpreis. Mehrkosten gibt es nur mit Ihrer Zustimmung."
     },
     {
       "q": "Wie lange dauert die Aufbereitung?",
@@ -138,7 +143,7 @@
     },
     {
       "q": "Mit welchen Produkten arbeiten Sie?",
-      "a": "Ausschließlich mit Produkten von CarPro, von der Vorwäsche über die Politur bis zur Keramikversiegelung. So sind alle Arbeitsschritte aufeinander abgestimmt."
+      "a": "Mit Produkten, die wir nach Material und Zustand auswählen, unter anderem von CarPro. Vorwäsche, Politur und Versiegelung stimmen wir aufeinander ab."
     },
     {
       "q": "Arbeiten Sie auch für Autohäuser und Flotten?",
@@ -146,7 +151,7 @@
     },
     {
       "q": "Was hat PaintFix mit Flugzeugen zu tun?",
-      "a": "PaintFix Aviation ist unser eigener Bereich für Business Aviation, mit eigenem Team und eigener Kalkulation. Für Ihr Auto bedeutet das: dieselbe Gründlichkeit und ein Fotoprotokoll bei jeder Übergabe. Die Preise für Fahrzeuge berechnen wir unabhängig davon."
+      "a": "PaintFix Aviation ist unser eigener Bereich für Business Aviation, mit eigenem Team und eigener Kalkulation. Für Ihr Auto bedeutet das: dieselbe Gründlichkeit, bei umfangreicheren Aufträgen mit Fotoprotokoll. Die Preise für Fahrzeuge berechnen wir unabhängig davon."
     }
   ],
   "inspect": [
@@ -173,12 +178,12 @@
       "dur": "nach Umfang",
       "desc": "Detaillierte Überprüfung des Fahrzeugzustands auf Kratzer, Dellen, Lackbeschädigungen und Gebrauchsspuren sowie gezielte Instandsetzung und Aufbereitung zur möglichen Reduzierung der Leasingrückgabekosten.",
       "incl": [
-        "Prüfung auf Kratzer, Dellen und Lackschäden",
+        "Leasing-Check: Prüfung auf Kratzer, Dellen und Lackschäden",
         "Erfassung von Gebrauchsspuren",
         "Gezielte Instandsetzung",
         "Aufbereitung innen und außen",
         "Fotoprotokoll vor der Übergabe",
-        "Festpreis nach kostenloser Begutachtung"
+        "Festpreis für die Arbeiten vor Beginn"
       ],
       "media": "carSvcLeasing"
     }
@@ -205,7 +210,7 @@
     {
       "id": "aussen",
       "name": "Fahrzeugaufbereitung",
-      "short": "Außen und innen von Hand, mit Produkten von CarPro.",
+      "short": "Außen und innen von Hand, mit Produkten passend zum Material.",
       "price": "aussen"
     }
   ],
@@ -229,8 +234,8 @@
     "text": "Was über normale Gebrauchsspuren hinausgeht, berechnet der Leasinggeber bei der Rückgabe nach. Wir sehen uns Ihr Fahrzeug vorher an, beheben, was sich rechnet, und geben es aufbereitet und dokumentiert zurück.",
     "steps": [
       {
-        "t": "Kostenlose Begutachtung",
-        "d": "Wir prüfen auf Kratzer, Dellen, Lackschäden und Gebrauchsspuren und nennen Ihnen einen Festpreis."
+        "t": "Leasing-Check",
+        "d": "Wir prüfen auf Kratzer, Dellen, Lackschäden und Gebrauchsspuren und nennen Ihnen einen Festpreis für die Arbeiten."
       },
       {
         "t": "Smart Repair und Aufbereitung",

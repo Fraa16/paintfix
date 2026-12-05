@@ -33,8 +33,12 @@ function berlinTime(date: Date): { day: number; hours: number } {
   };
 }
 
-/** Live-Öffnungsstatus wie in README 9.9. */
-export function openStatus(date: Date): OpenStatus {
+/** Feste Öffnungszeiten eingetragen? Sonst gilt „nach Terminvereinbarung“ (content/site.ts). */
+export const hasOpeningHours = openingHours !== null;
+
+/** Live-Öffnungsstatus wie in README 9.9; ohne feste Zeiten null. */
+export function openStatus(date: Date): OpenStatus | null {
+  if (!openingHours) return null;
   const { day, hours } = berlinTime(date);
   const today = openingHours[day];
   if (today && hours >= today[0] && hours < today[1]) {
@@ -61,6 +65,6 @@ export function openStatus(date: Date): OpenStatus {
  * (z. B. „Heute geöffnet bis 18 Uhr“), damit die Zeile beim Laden nicht springt.
  */
 export const openStatusPlaceholder = (() => {
-  const weekday = openingHours.find((h) => h !== null);
+  const weekday = openingHours?.find((h) => h !== null);
   return weekday ? `Heute geöffnet bis ${weekday[1]} Uhr` : "";
 })();

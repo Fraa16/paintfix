@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { AvLogo } from "@/components/aviation/Logo";
 import { CarButton } from "@/components/fahrzeug/Button";
 import { OpeningStatus } from "@/components/shared/OpeningStatus";
+import { hasOpeningHours } from "@/lib/opening-hours";
 import { focusAreas, leasingBand } from "@/content/fahrzeug";
 import { focusHref } from "@/content/leistungen";
 import { altText, media } from "@/content/media";
@@ -37,7 +38,7 @@ export const STEPS: ReadonlyArray<Step> = [
   },
   {
     title: "Übergabe",
-    text: "Sie bekommen Ihr Fahrzeug mit Fotoprotokoll zurück und sehen genau, was gemacht wurde.",
+    text: "Sie bekommen Ihr Fahrzeug zurück und sehen genau, was gemacht wurde. Umfangreichere Arbeiten dokumentieren wir mit einem Fotoprotokoll.",
   },
 ];
 
@@ -75,12 +76,12 @@ export function ConceptHero() {
             >
               <span className="block overflow-hidden pb-[0.06em]">
                 <span data-rvm="80" className="block">
-                  Licht
+                  Perfektion
                 </span>
               </span>
               <span className="block overflow-hidden pb-[0.06em]">
                 <span data-rvm="190" className="block">
-                  zeigt alles.
+                  liegt im Detail.
                 </span>
               </span>
             </h1>
@@ -123,10 +124,10 @@ export function Statement() {
   ];
   const facts: Array<[string, ReactNode]> = [
     ["Halle", `${site.street}, ${site.postalCode} ${site.city}`],
-    ["Produkte", "CarPro, von der Vorwäsche bis zur Keramik"],
+    ["Produkte", "Nach Material gewählt, unter anderem CarPro"],
     ["Begutachtung", "Kostenlos, Festpreis vor Beginn"],
     [
-      "Heute",
+      hasOpeningHours ? "Heute" : "Öffnungszeiten",
       <span key="status" className="inline-flex items-center gap-2.5">
         <OpeningStatus />
       </span>,

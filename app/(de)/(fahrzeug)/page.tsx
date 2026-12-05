@@ -15,7 +15,7 @@ import { carBusiness } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: { absolute: "PaintFix | Fahrzeugaufbereitung in Telgte bei Münster" },
-  description: `Autoaufbereitung, Smart Repair, Lackkorrektur und Leasingrückgabe in Telgte bei Münster. Kostenlose Begutachtung, Festpreis vor Beginn, Endpreise ab ${eur(serviceById("aussen").p[0])}.`,
+  description: `Autoaufbereitung, Smart Repair, Lackkorrektur und Leasingrückgabe in Telgte bei Münster. Kostenlose Begutachtung, Festpreis vor Beginn, Preise ab ${eur(serviceById("aussen").p[0])} inkl. MwSt.`,
   alternates: { canonical: "/" },
 };
 

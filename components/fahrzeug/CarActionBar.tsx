@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LiveDot, useOpenStatus } from "@/components/shared/OpeningStatus";
+import { hasOpeningHours } from "@/lib/opening-hours";
 import { useRootVar } from "@/components/shared/root-scroll";
 import { site } from "@/content/site";
 
@@ -37,7 +38,9 @@ function Bar() {
           href={site.phoneHref}
           className="flex h-13 items-center justify-center gap-2.5 border border-car-ink text-[15px] font-semibold"
         >
-          <LiveDot open={status?.open ?? false} className={status ? undefined : "invisible"} />
+          {hasOpeningHours && (
+            <LiveDot open={status?.open ?? false} className={status ? undefined : "invisible"} />
+          )}
           Anrufen
         </a>
         <Link

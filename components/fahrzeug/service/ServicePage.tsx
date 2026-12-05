@@ -47,7 +47,7 @@ function priceFact(entries: ServiceEntryData[]): string {
   const priced = entries.filter((e) => e.priced);
   if (priced.length === 0) return `Preis ${INSPECT_PRICE}`;
   const min = Math.min(...priced.map((e) => serviceById(e.id as ServiceId).p[0]));
-  return `ab ${eur(min)}, Endpreis`;
+  return `ab ${eur(min)} inkl. MwSt.`;
 }
 
 /** Metadaten einer Seite je Schwerpunkt (Titel, Beschreibung, Canonical). */

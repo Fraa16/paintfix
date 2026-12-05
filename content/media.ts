@@ -107,7 +107,7 @@ export const media = {
     alt: {
       de: "Behandschuhte Hände setzen ein Ausbeulwerkzeug mit Klebepad am Dach eines schwarzen Autos an, dahinter eine Streifenleuchte",
     },
-    needed: "Smart Repair: Spot-Reparatur eines Kratzers oder einer Delle",
+    needed: "Smart Repair: Spot-Reparatur eines Kratzers oder Steinschlags",
     source: "ai",
     credit: "KI-generiert (ChatGPT), 14.10.2026",
   },

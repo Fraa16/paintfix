@@ -6,8 +6,9 @@ import { eur } from "@/lib/format";
 import { usePriceClass } from "./PriceClass";
 
 /**
- * Preiszeile einer Leistung (Referenz Zeilen 316–322): „ab {Preis der Klasse}“, „{Klasse}, Endpreis“
- * und „Anfragen →“ mit dieser Leistung und Klasse vorbelegt.
+ * Preiszeile einer Leistung (Referenz Zeilen 316–322): „ab {Preis der Klasse}“, „{Klasse}, inkl. MwSt.“
+ * und „Anfragen →“ mit dieser Leistung und Klasse vorbelegt. Mit `pMulti` (Lackkorrektur) ist der
+ * große Preis der einstufige, darunter steht der mehrstufige.
  */
 export function ServicePrice({ id }: { id: ServiceId }) {
   const { cls } = usePriceClass();
@@ -25,8 +26,14 @@ export function ServicePrice({ id }: { id: ServiceId }) {
           </span>
         </p>
         <p className="mt-3 font-mono text-[11px] tracking-[0.06em] text-car-muted uppercase">
-          {vehicleClasses[cls].label}, Endpreis
+          {vehicleClasses[cls].label}
+          {service.pMulti && ", einstufig"}, inkl. MwSt.
         </p>
+        {service.pMulti && (
+          <p className="mt-2 font-mono text-[11px] tracking-[0.06em] text-car-text uppercase">
+            Mehrstufig ab {eur(service.pMulti[cls])}
+          </p>
+        )}
       </div>
       <CarButton
         href={`/anfrage?leistungen=${id}&klasse=${cls}`}

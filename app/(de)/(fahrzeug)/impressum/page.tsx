@@ -23,6 +23,7 @@ export default function ImpressumPage() {
             className="mt-8"
             rows={[
               { label: "Name", value: site.name },
+              { label: "Rechtsform", value: site.legalForm },
               { label: "Inhaber", value: site.owner },
               { label: "Anschrift", value: `${site.street}, ${site.postalCode}\u00A0${site.city}` },
               ...carContactRows,
@@ -34,7 +35,7 @@ export default function ImpressumPage() {
             Die weiteren Pflichtangaben nach §&nbsp;5 DDG und die Angaben zur
             Verbraucherstreitbeilegung ergänzen wir vor dem Start der Website.
           </p>
-          <p>E-Mail-Adresse und Inhaberangabe werden bis dahin noch bestätigt.</p>
+          <p>Die E-Mail-Adresse folgt mit der neuen Domain.</p>
         </LegalNote>
       </LegalGrid>
     </LegalPage>

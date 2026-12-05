@@ -37,8 +37,8 @@ export function carBusiness() {
     telephone: phone,
     address,
     ...(confirmed("email") && { email: site.email }),
-    ...(confirmed("owner") && { founder: { "@type": "Person", name: site.owner } }),
-    ...(confirmed("hours") && {
+    founder: { "@type": "Person", name: site.owner },
+    ...(openingHours && {
       openingHoursSpecification: openingHours.flatMap((h, day) =>
         h
           ? [

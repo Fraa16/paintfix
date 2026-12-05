@@ -90,7 +90,7 @@ export function RequestSummary({
           <p className="mt-4 text-[13px]">Kombipreis für außen + innen berücksichtigt.</p>
         )}
         <p className="mt-4 text-[13px] leading-[1.55] text-car-on-ink-muted">
-          Endpreis. Den Festpreis nennen wir nach einer kostenlosen Begutachtung, bevor wir
+          Inklusive MwSt. Den Festpreis nennen wir nach einer kostenlosen Begutachtung, bevor wir
           anfangen.
         </p>
       </div>

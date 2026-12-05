@@ -81,6 +81,8 @@ const aussen = serviceById("aussen");
 const innen = serviceById("innen");
 const politur = serviceById("politur");
 const keramik = serviceById("keramik");
+/** Mehrstufige Lackkorrektur je Fahrzeugklasse (fahrzeug.json, `pMulti`). */
+const multi = politur.pMulti ?? politur.p;
 
 /** „Nach etwa 2 Tagen“ / „Nach etwa einem Tag“ aus der Dauer in fahrzeug.json („ca. 2 Tage“). */
 function nachDauer(dur: string): string {
@@ -134,7 +136,7 @@ export const carServicePages: ReadonlyArray<CarServicePage> = [
         },
         {
           t: "Parkschäden",
-          d: "Schrammen und kleine Beschädigungen vom Parkplatz, etwa an Stoßstange oder Tür.",
+          d: "Schrammen und Lackschäden vom Parkplatz, etwa an Stoßstange oder Tür.",
         },
         {
           t: "Steinschläge",
@@ -164,7 +166,7 @@ export const carServicePages: ReadonlyArray<CarServicePage> = [
         },
         {
           title: "Übergabe",
-          text: "Sie holen Ihr Fahrzeug mit Fotoprotokoll ab und sehen genau, was gemacht wurde.",
+          text: "Sie holen Ihr Fahrzeug ab und sehen genau, was gemacht wurde.",
         },
       ],
     },
@@ -192,6 +194,10 @@ export const carServicePages: ReadonlyArray<CarServicePage> = [
           a: "Wenn große Flächen oder ganze Bauteile beschädigt sind, ist eine Lackierung des Bauteils die sauberere Lösung. Ob sich Ihr Schaden punktuell reparieren lässt, sagen wir Ihnen bei der Begutachtung.",
         },
         {
+          q: "Reparieren Sie auch Dellen oder Felgen?",
+          a: "Derzeit nicht. Smart Repair heißt bei uns: Lackschäden wie Kratzer, Steinschläge und Schrammen punktuell ausbessern.",
+        },
+        {
           q: "Lohnt sich Smart Repair vor der Leasingrückgabe?",
           a: "Oft ja, denn kleine Schäden werden bei der Rückgabe protokolliert und berechnet. Welche Reparatur sich rechnet, sehen wir bei der Begutachtung.",
         },
@@ -205,7 +211,7 @@ export const carServicePages: ReadonlyArray<CarServicePage> = [
     focus: "politur",
     name: "Lackkorrektur",
     metaTitle: "Lackkorrektur und Politur in Telgte bei Münster",
-    metaDescription: `Auto polieren lassen in Telgte bei Münster: Lackkorrektur gegen Waschkratzer, Hologramme und matten Lack. Ein- bis dreistufig, ab ${eur(politur.p[0])}, ${politur.dur.replace(/^ca\./, "etwa")}.`,
+    metaDescription: `Auto polieren lassen in Telgte bei Münster: Lackkorrektur gegen Waschkratzer, Hologramme und matten Lack. Einstufig ab ${eur(politur.p[0])}, mehrstufig ab ${eur(multi[0])}, inkl. MwSt.`,
     h1: "Lack\u00ADkorrektur in Telgte.",
     intro:
       "Waschanlagen, falsche Tücher und Jahre auf der Straße hinterlassen feine Kratzer, die in der Sonne als Kreise und Schlieren sichtbar werden. Bei der Lackkorrektur polieren wir den Lack je nach Zustand ein-, zwei- oder dreistufig. So werden Kratzer, Hologramme und Waschspuren deutlich reduziert, und der Lack bekommt Tiefenglanz und Farbtiefe zurück.",
@@ -250,7 +256,7 @@ export const carServicePages: ReadonlyArray<CarServicePage> = [
         },
         {
           title: "Übergabe",
-          text: `${nachDauer(politur.dur)} holen Sie Ihr Fahrzeug mit Fotoprotokoll ab. Eine Versiegelung bekommen Sie auf Wunsch gegen Aufpreis.`,
+          text: `${nachDauer(politur.dur)} holen Sie Ihr Fahrzeug ab. Eine Versiegelung bekommen Sie auf Wunsch gegen Aufpreis.`,
         },
       ],
     },
@@ -267,11 +273,11 @@ export const carServicePages: ReadonlyArray<CarServicePage> = [
         },
         {
           q: "Was ist der Unterschied zwischen ein- und mehrstufiger Korrektur?",
-          a: "Die einstufige Politur ist im Grundpreis enthalten und reduziert die meisten Waschspuren und Hologramme. Bei tieferen Kratzern polieren wir zwei- oder dreistufig. Das bieten wir auf Anfrage an.",
+          a: `Die einstufige Politur reduziert die meisten Waschspuren und Hologramme und kostet ${classPrices(politur.p)}. Bei tieferen Kratzern polieren wir zwei- oder dreistufig, ${classPrices(multi)}.`,
         },
         {
           q: "Brauche ich danach eine Versiegelung?",
-          a: "Nicht zwingend, aber sie schützt das Ergebnis länger vor neuen Kratzern und Umwelteinflüssen. Die Versiegelung ist nicht im Preis enthalten und kostet extra. Den längsten Schutz bietet die Keramikversiegelung, zu der eine Lackkorrektur nach Bedarf gehört.",
+          a: "Nicht zwingend, aber sie schützt das Ergebnis länger vor neuen Kratzern und Umwelteinflüssen. Die Versiegelung ist nicht im Preis enthalten und kostet extra. Den längsten Schutz bietet die Keramikversiegelung, in der eine einstufige Politur schon enthalten ist.",
         },
         {
           q: "Wie lange hält das Ergebnis?",
@@ -289,10 +295,10 @@ export const carServicePages: ReadonlyArray<CarServicePage> = [
     name: "Leasingrückgabe",
     metaTitle: "Leasingrückgabe vorbereiten in Telgte bei Münster",
     metaDescription:
-      "Leasingrückgabe vorbereiten in Telgte bei Münster: Wir prüfen Ihr Auto vor dem Termin und beheben, was sich lohnt. Fotoprotokoll, Festpreis nach Begutachtung.",
+      `Leasingrückgabe vorbereiten in Telgte bei Münster: Leasing-Check ${extraPrice("Leasing-Check")}, dann beheben wir, was sich lohnt. Fotoprotokoll, Festpreis vor Beginn.`,
     h1: "Gut vorbereitet zur Leasing\u00ADrückgabe.",
     intro:
-      "Bei der Rückgabe prüft ein Gutachter Ihr Fahrzeug nach dem Schadenkatalog des Leasinggebers. Was über normale Gebrauchsspuren hinausgeht, wird nachberechnet. Wir sehen uns Ihr Fahrzeug vorher an, beheben die Schäden, bei denen sich die Reparatur rechnet, und bereiten es innen und außen auf. Was gemacht wird, entscheiden Sie nach der kostenlosen Begutachtung.",
+      "Bei der Rückgabe prüft ein Gutachter Ihr Fahrzeug nach dem Schadenkatalog des Leasinggebers. Was über normale Gebrauchsspuren hinausgeht, wird nachberechnet. Wir sehen uns Ihr Fahrzeug vorher an, beheben die Schäden, bei denen sich die Reparatur rechnet, und bereiten es innen und außen auf. Was gemacht wird, entscheiden Sie nach dem Leasing-Check.",
     offers: ["leasing"],
     offerTitle: "Umfang und Preis",
     reasons: {
@@ -320,8 +326,8 @@ export const carServicePages: ReadonlyArray<CarServicePage> = [
       title: "So läuft die Vorbereitung ab.",
       items: [
         {
-          title: "Begutachtung",
-          text: "Wir prüfen Ihr Fahrzeug vor dem Rückgabetermin auf Kratzer, Dellen, Lackschäden und Gebrauchsspuren. Kostenlos.",
+          title: "Leasing-Check",
+          text: `Wir prüfen Ihr Fahrzeug vor dem Rückgabetermin auf Kratzer, Dellen, Lackschäden und Gebrauchsspuren und halten den Zustand fest, ${extraPrice("Leasing-Check")}.`,
         },
         {
           title: "Festpreis",
@@ -342,15 +348,15 @@ export const carServicePages: ReadonlyArray<CarServicePage> = [
       items: [
         {
           q: "Welche Schäden werden bei der Rückgabe berechnet?",
-          a: "Das regelt der Schadenkatalog Ihres Leasinggebers. Normale Gebrauchsspuren sind in der Regel akzeptiert. Berechnet wird, was darüber hinausgeht, etwa Kratzer bis in die Grundierung, Steinschläge mit Abplatzern oder Flecken im Polster. Bringen Sie den Katalog zur Begutachtung mit, dann gehen wir ihn gemeinsam durch.",
+          a: "Das regelt der Schadenkatalog Ihres Leasinggebers. Normale Gebrauchsspuren sind in der Regel akzeptiert. Berechnet wird, was darüber hinausgeht, etwa Kratzer bis in die Grundierung, Steinschläge mit Abplatzern oder Flecken im Polster. Bringen Sie den Katalog zum Leasing-Check mit, dann gehen wir ihn gemeinsam durch.",
         },
         {
           q: "Wann sollte ich zu Ihnen kommen?",
-          a: "Am besten einige Wochen vor dem Rückgabetermin. Dann bleibt Zeit für die Begutachtung und die Arbeiten.",
+          a: "Am besten einige Wochen vor dem Rückgabetermin. Dann bleibt Zeit für den Leasing-Check und die Arbeiten.",
         },
         {
           q: "Muss ich alle Schäden beheben lassen?",
-          a: "Nein. Nach der kostenlosen Begutachtung sagen wir Ihnen, bei welchen Schäden die Reparatur günstiger ist als die Nachzahlung. Was gemacht wird, entscheiden Sie.",
+          a: "Nein. Nach dem Leasing-Check sagen wir Ihnen, bei welchen Schäden die Reparatur günstiger ist als die Nachzahlung. Was gemacht wird, entscheiden Sie. Dellen und Felgenschäden reparieren wir derzeit nicht, wir halten sie aber im Check fest.",
         },
         {
           q: "Bekomme ich einen Nachweis über den Zustand?",
@@ -358,7 +364,7 @@ export const carServicePages: ReadonlyArray<CarServicePage> = [
         },
         {
           q: "Was kostet die Vorbereitung?",
-          a: "Das hängt davon ab, welche Schäden behoben werden sollen. Nach der kostenlosen Begutachtung bekommen Sie einen Festpreis für genau diese Arbeiten.",
+          a: `Der Leasing-Check kostet ${extraPrice("Leasing-Check")}. Was die Arbeiten danach kosten, hängt davon ab, welche Schäden behoben werden sollen. Dafür bekommen Sie einen Festpreis, bevor wir anfangen.`,
         },
         faqFlotten,
       ],
@@ -374,7 +380,7 @@ export const carServicePages: ReadonlyArray<CarServicePage> = [
     metaDescription: `Autoaufbereitung in Telgte bei Münster: lackschonende Handwäsche, Felgen, Innenraum, außen und innen an einem Termin. Ab ${eur(aussen.p[0])}, Festpreis nach Begutachtung.`,
     h1: "Fahrzeug\u00ADaufbereitung in Telgte.",
     intro:
-      "Autoaufbereitung von Hand: außen mit Vorwäsche und lackschonender Handwäsche, innen mit Tiefenreinigung von Polstern, Teppichen und Leder. Wenn Sie den Lack länger schützen wollen, kommt eine Keramikversiegelung dazu. Wir arbeiten ausschließlich mit Produkten von CarPro. Außen und innen lassen sich an einem Termin kombinieren, zum Komplettpreis.",
+      "Autoaufbereitung von Hand: außen mit Vorwäsche und lackschonender Handwäsche, innen mit Tiefenreinigung von Polstern, Teppichen und Leder. Wenn Sie den Lack länger schützen wollen, kommt eine Keramikversiegelung dazu. Die Produkte wählen wir nach Material und Zustand, unter anderem von CarPro. Außen und innen lassen sich an einem Termin kombinieren, zum Komplettpreis.",
     offers: ["aussen", "innen"],
     dur: `${aussen.dur} je Leistung`,
     extras: true,
@@ -413,11 +419,11 @@ export const carServicePages: ReadonlyArray<CarServicePage> = [
         festpreis,
         {
           title: "Aufbereitung",
-          text: "In unserer Halle in Telgte, mit Produkten von CarPro, passend für jedes Material.",
+          text: "In unserer Halle in Telgte, mit Produkten, die wir für jedes Material passend auswählen.",
         },
         {
           title: "Übergabe",
-          text: "Sie bekommen Ihr Fahrzeug mit Fotoprotokoll zurück und sehen genau, was gemacht wurde.",
+          text: "Sie bekommen Ihr Fahrzeug zurück und sehen genau, was gemacht wurde.",
         },
       ],
     },
@@ -426,7 +432,7 @@ export const carServicePages: ReadonlyArray<CarServicePage> = [
       items: [
         {
           q: "Was kostet eine Autoaufbereitung?",
-          a: `Außen ab ${eur(aussen.p[0])}, innen ab ${eur(innen.p[0])}, beides an einem Termin ab ${eur(comboPrice[0])}, jeweils für einen Kleinwagen in normalem Zustand. Den Festpreis für Ihr Fahrzeug nennen wir nach der kostenlosen Begutachtung.`,
+          a: `Außen ab ${eur(aussen.p[0])}, innen ab ${eur(innen.p[0])}, beides an einem Termin ab ${eur(comboPrice[0])}, jeweils für einen Kleinwagen in normalem Zustand und inklusive Mehrwertsteuer. Den Festpreis für Ihr Fahrzeug nennen wir nach der kostenlosen Begutachtung.`,
         },
         faqDauer,
         {
@@ -491,7 +497,7 @@ export const carServicePages: ReadonlyArray<CarServicePage> = [
         },
         {
           title: "Übergabe",
-          text: `${nachDauer(innen.dur)} holen Sie Ihr Fahrzeug mit Fotoprotokoll ab und sehen genau, was gemacht wurde.`,
+          text: `${nachDauer(innen.dur)} holen Sie Ihr Fahrzeug ab und sehen genau, was gemacht wurde.`,
         },
       ],
     },
@@ -500,7 +506,7 @@ export const carServicePages: ReadonlyArray<CarServicePage> = [
       items: [
         {
           q: "Was kostet eine Innenreinigung?",
-          a: `Die Innenaufbereitung kostet ${classPrices(innen.p)}, jeweils in normalem Zustand. Den Festpreis für Ihr Fahrzeug nennen wir nach der kostenlosen Begutachtung.`,
+          a: `Die Innenaufbereitung kostet ${classPrices(innen.p)}, jeweils in normalem Zustand und inklusive Mehrwertsteuer. Den Festpreis für Ihr Fahrzeug nennen wir nach der kostenlosen Begutachtung.`,
         },
         {
           q: "Gehen alle Flecken raus?",
@@ -525,10 +531,10 @@ export const carServicePages: ReadonlyArray<CarServicePage> = [
     focus: "keramik",
     name: "Keramikversiegelung",
     metaTitle: "Keramikversiegelung in Telgte bei Münster",
-    metaDescription: `Keramikversiegelung in Telgte bei Münster: Lack vorbereiten, nach Bedarf korrigieren, keramisch versiegeln. Bis zu drei Jahre Standzeit, ab ${eur(keramik.p[0])}.`,
+    metaDescription: `Keramikversiegelung in Telgte bei Münster: Lack vorbereiten, einstufig polieren, keramisch versiegeln. Bis zu drei Jahre Standzeit, ab ${eur(keramik.p[0])} inkl. MwSt.`,
     h1: "Keramik\u00ADversiegelung in Telgte.",
     intro:
-      "Eine Keramikversiegelung ist eine Schutzschicht auf dem Lack, die je nach Produkt bis zu drei Jahre hält. Wasser perlt ab, der Lack verschmutzt langsamer und bekommt einen tiefen Glanz. Vorher bereiten wir die Oberfläche gründlich vor und korrigieren den Lack, wo es nötig ist. Denn was unter der Versiegelung liegt, bleibt sichtbar.",
+      "Eine Keramikversiegelung ist eine Schutzschicht auf dem Lack, die je nach Produkt bis zu drei Jahre hält. Wasser perlt ab, der Lack verschmutzt langsamer und bekommt einen tiefen Glanz. Vorher bereiten wir die Oberfläche gründlich vor und polieren den Lack einstufig, das ist im Preis enthalten. Denn was unter der Versiegelung liegt, bleibt sichtbar.",
     offers: ["keramik"],
     offerTitle: "Umfang und Preis",
     reasons: {
@@ -561,12 +567,12 @@ export const carServicePages: ReadonlyArray<CarServicePage> = [
       items: [
         {
           title: "Begutachtung",
-          text: "Wir sehen uns den Lack unter Licht an und sagen Ihnen, ob er vorher korrigiert werden muss und welche Standzeit zu Ihnen passt. Kostenlos.",
+          text: "Wir sehen uns den Lack unter Licht an und sagen Ihnen, ob die einstufige Politur reicht und welche Standzeit zu Ihnen passt. Kostenlos.",
         },
         festpreis,
         {
           title: "Vorbereitung",
-          text: "Gründliche Reinigung und Entfettung des Lacks, danach die Lackkorrektur, so weit sie nötig ist.",
+          text: "Gründliche Reinigung und Entfettung des Lacks, danach die einstufige Politur.",
         },
         {
           title: "Versiegelung und Übergabe",
@@ -584,11 +590,11 @@ export const carServicePages: ReadonlyArray<CarServicePage> = [
         faqKeramik,
         {
           q: "Was kostet eine Keramikversiegelung?",
-          a: `Die Keramikversiegelung kostet ${classPrices(keramik.p)}. Wie viel Lackkorrektur Ihr Lack vorher braucht, sehen wir bei der Begutachtung. Danach nennen wir Ihnen den Festpreis.`,
+          a: `Die Keramikversiegelung kostet ${classPrices(keramik.p)}, inklusive einstufiger Politur und Mehrwertsteuer. Ob Ihr Lack mehr braucht, sehen wir bei der Begutachtung. Danach nennen wir Ihnen den Festpreis.`,
         },
         {
           q: "Muss der Lack vorher poliert werden?",
-          a: "Wenn er Kratzer oder Hologramme hat, ja. Die Versiegelung konserviert den Zustand des Lacks, Kratzer darunter bleiben sichtbar. Deshalb gehört eine Lackkorrektur nach Bedarf dazu.",
+          a: "Ja, eine einstufige Politur ist deshalb im Preis enthalten. Die Versiegelung konserviert den Zustand des Lacks, Kratzer darunter bleiben sichtbar. Hat der Lack tiefere Kratzer, empfehlen wir vorher eine mehrstufige Korrektur. Das besprechen wir bei der Begutachtung.",
         },
         {
           q: "Was ist der Unterschied zu Wachs oder Sprühversiegelung?",

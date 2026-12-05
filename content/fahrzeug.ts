@@ -3,7 +3,9 @@ import type { MediaId } from "./media";
 
 /**
  * Fahrzeug-Inhalte aus design/handoff/content/fahrzeug.json (Kopie in content/fahrzeug.json).
- * Preise sind Platzhalter, bis PaintFix sie bestätigt (README 3).
+ * Preise und Zusatzleistungen hat PaintFix am 05.12.2026 festgelegt (Premium-Positionierung), alle
+ * inklusive MwSt. Keramik enthält eine einstufige Politur. Dellen- und Felgenreparaturen bietet
+ * PaintFix vorerst nicht an.
  *
  * Schwerpunkte (Kundenwunsch 14.10.2026): Smart Repair, Lackkorrektur, Leasingrückgabe und
  * hochwertige Aufbereitung stehen auf der Startseite vorn (`focus`). Die Beschreibungen (`desc`) aller
@@ -23,8 +25,10 @@ export interface Service {
   name: string;
   short: string;
   dur: string;
-  /** Preise je Fahrzeugklasse in Euro, Endpreise (Kleinunternehmer, § 19 UStG). */
+  /** Preise je Fahrzeugklasse in Euro, inklusive MwSt. (regelbesteuert, PaintFix 05.12.2026). */
   p: [number, number, number];
+  /** Lackkorrektur: mehrstufige Politur je Fahrzeugklasse; `p` ist dann der einstufige Preis. */
+  pMulti?: [number, number, number];
   desc: string;
   incl: string[];
   /** Bild der Leistungsseite, Pfad wie in der Referenz („img/car-….jpg“). Auflösen mit mediaByRefPath(). */

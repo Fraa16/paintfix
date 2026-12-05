@@ -12,7 +12,7 @@ import { eur } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Preise für Autoaufbereitung in Telgte bei Münster",
-  description: `Was Autoaufbereitung, Innenreinigung und Keramikversiegelung in Telgte bei Münster kosten: Endpreise ab ${eur(serviceById("aussen").p[0])}, Festpreis nach kostenloser Begutachtung.`,
+  description: `Was Autoaufbereitung, Innenreinigung und Keramikversiegelung in Telgte bei Münster kosten: ab ${eur(serviceById("aussen").p[0])} inkl. MwSt., Festpreis nach kostenloser Begutachtung.`,
   alternates: { canonical: "/leistungen" },
 };
 

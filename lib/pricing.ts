@@ -10,7 +10,7 @@ export type ServiceSelection = Readonly<Partial<Record<ServiceId, boolean>>>;
 
 export interface PriceLine {
   name: string;
-  /** Preis in Euro, Endpreis (Kleinunternehmer, § 19 UStG). */
+  /** Preis in Euro, inklusive MwSt. */
   price: number;
 }
 
@@ -24,8 +24,9 @@ export interface PriceEstimate {
 
 /** Positionsname, wenn Außen- und Innenaufbereitung zusammen gewählt sind (README 10.1). */
 export const COMBO_NAME = "Komplett außen + innen";
-/** Zusatz zur Keramikversiegelung, wenn Außen gewählt ist: Keramik enthält die Außenaufbereitung. */
-export const CERAMIC_INCLUDES_EXTERIOR = " (inkl. Außen)";
+/** Was die Keramikversiegelung enthält, wenn es zusätzlich gewählt ist (Außen; einstufige Politur seit
+ * 05.12.2026). Ergibt z. B. „Keramikversiegelung (inkl. Außen und einstufiger Politur)“. */
+const CERAMIC_INCLUDES = { aussen: "Außen", politur: "einstufiger Politur" } as const;
 
 /**
  * Richtpreis der Fahrzeug-Anfrage (README 10.1, Referenz `total(sel, c)`).
@@ -33,6 +34,8 @@ export const CERAMIC_INCLUDES_EXTERIOR = " (inkl. Außen)";
  * - Keramik enthält die Außenaufbereitung: Außen zählt dann nicht extra.
  * - Außen + innen ergibt die Position „Komplett außen + innen“ zum Kombipreis der Klasse.
  * - Keramik bekommt „ (inkl. Außen)“, wenn Außen ebenfalls gewählt ist.
+ * - Keramik enthält eine einstufige Politur: Lackkorrektur zählt dann nicht extra; mehrstufig klären
+ *   wir bei der Begutachtung.
  * - Summe = Summe aller Positionen.
  */
 export function estimatePrice(
@@ -53,10 +56,17 @@ export function estimatePrice(
     if (aussen) lines.push({ name: serviceById("aussen").name, price: price("aussen") });
     if (innen) lines.push({ name: serviceById("innen").name, price: price("innen") });
   }
-  if (sel.politur) lines.push({ name: serviceById("politur").name, price: price("politur") });
+  if (sel.politur && !keramik) {
+    lines.push({ name: serviceById("politur").name, price: price("politur") });
+  }
   if (keramik) {
+    const included = (["aussen", "politur"] as const)
+      .filter((id) => sel[id])
+      .map((id) => CERAMIC_INCLUDES[id]);
     lines.push({
-      name: serviceById("keramik").name + (sel.aussen ? CERAMIC_INCLUDES_EXTERIOR : ""),
+      name:
+        serviceById("keramik").name +
+        (included.length ? ` (inkl. ${included.join(" und ")})` : ""),
       price: price("keramik"),
     });
   }

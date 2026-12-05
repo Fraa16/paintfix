@@ -17,6 +17,8 @@ export default defineConfig({
     baseURL,
     // Static state of the design (README 9: all motion off with reduced motion).
     contextOptions: { reducedMotion: "reduce" },
+    // Optional: a preinstalled Chromium when its version differs from the pinned Playwright's.
+    ...(process.env.PW_CHROMIUM && { launchOptions: { executablePath: process.env.PW_CHROMIUM } }),
   },
   projects: [
     {

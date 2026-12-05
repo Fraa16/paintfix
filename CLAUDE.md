@@ -49,7 +49,7 @@ Next.js 16 weicht von älteren Versionen ab. Vor neuen APIs die Doku in `node_mo
 3. Fahrzeug-Überschriften: Mona Sans 600 bei Breite 100, große Größenkontraste (`text-car-display`, `text-car-section`). Nur das Logo nutzt Mona Sans 700 mit Breite 125 %. Aviation-Überschriften: Instrument Serif 400; Kursiv nur als Akzentzeile (z. B. „_dokumentiert._“). Daten, Etiketten, Abschnittsnummern, Preise in Listen: Geist Mono (`font-mono`, Baustein `Mono`).
 4. `border-radius: 0` überall. Ausnahmen (50 %): Status-Punkt, Regler-Griff, Stempel, Kartenpunkte.
 5. Marken getrennt halten: Signalrot nie auf Aviation-Seiten (außer im Curtain Richtung Fahrzeug). Navy und Instrument Serif auf Fahrzeugseiten nur im Aviation-Teaser der Startseite, im Curtain und in Links zu Aviation.
-6. Texte wörtlich aus `content/` bzw. README übernehmen. Preise im Format „ab 89 €“ (geschütztes Leerzeichen vor €, `lib/format.ts`). PaintFix ist Kleinunternehmer (§ 19 UStG): Preise sind Endpreise, nie „inkl. MwSt.“. Kein Hinweis auf § 19 UStG auf der Website oder in Bestätigungsmails (Entscheidung 24.11.2026). Aviation zeigt keine Preise.
+6. Texte wörtlich aus `content/` bzw. README übernehmen. Preise im Format „ab 99 €“ (geschütztes Leerzeichen vor €, `lib/format.ts`). PaintFix ist regelbesteuert (seit 12/2026, nicht mehr Kleinunternehmer): Alle Fahrzeugpreise verstehen sich inklusive MwSt. und werden so ausgewiesen („inkl. MwSt.“). Aviation zeigt keine Preise.
 7. Jede Animation respektiert `prefers-reduced-motion`. Lenis nur auf Aviation, nur ab 980 px und nicht bei Touch-Eingabe.
 8. Kein horizontales Scrollen von 360 bis 1920 px. Abschnitte mit überstehenden transformierten Elementen bekommen `overflow-x: clip` (nicht `hidden`, sonst bricht `position: sticky`).
 9. Barrierefreiheit: sichtbarer Fokus, Tastaturbedienung (auch die Lichtkante im Hero), Alt-Texte, Textkontrast mindestens 4,5:1. Aufleuchten beim Scrollen (`.pf-lit`) nur auf großen Überschriften, nie auf Fließtext. Interaktive Elemente sind `<button>` oder Links, nie klickbare `<div>`.
@@ -79,6 +79,7 @@ Next.js 16 weicht von älteren Versionen ab. Vor neuen APIs die Doku in `node_mo
 - Phase 1 + 2 (Setup, statische Seiten mit UI-Zuständen): umgesetzt
 - Phase 4 (Bewegung: Reveals, Parallaxe, Curtain, Scroll-Szenen, Lenis): umgesetzt
 - Phase 3 (Formular-Versand): umgesetzt, Resend-Konto und Postfächer noch einzurichten
+- Preise, Zusatzleistungen, Rechtsform, „nach Terminvereinbarung“ und Startseiten-Headline „Perfektion liegt im Detail.“ von PaintFix am 05.12.2026 festgelegt; keine Dellen- und Felgenreparatur, Fotoprotokoll nur bei umfangreicheren Aufträgen
 - Seiten je Leistung (Auftrag 04.11.2026): 4 Fahrzeug-Schwerpunkte, dazu Innenaufbereitung und Keramikversiegelung (24.11.2026, nicht auf der Startseite, `focusMore` in fahrzeug.json), und 3 Aviation-Bereiche (DE/EN) umgesetzt und verlinkt; Fahrzeugtexte am 03.12.2026 freigegeben, Aviation-Texte sind Entwürfe bis zur Freigabe
 - Redesign „Licht auf Lack“ (11/2026, vom Kunden gewählt): alle Fahrzeugseiten, Aviation-Typografie und -Hero, Share-Bilder; Bilder sind weiter KI-Platzhalter bis zum Shooting
 - Phase 6: SEO-Grundlagen umgesetzt (Icons, Share-Bilder, Sitemap, robots, Canonicals, hreflang, JSON-LD); Analytics cookielos über Vercel (03.12.2026); Impressum und Datenschutz offen
