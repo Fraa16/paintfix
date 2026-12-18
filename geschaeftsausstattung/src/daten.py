@@ -38,10 +38,10 @@ BIC = "folgt"
 MWST = 19
 # PLATZHALTER: Zahlungsziel in Tagen, bis PaintFix es festlegt.
 ZAHLUNGSZIEL_TAGE = 14
-# Vorschlag: getrennte Nummernkreise je Marke mit zweistelligem Kürzel (so viel erlaubt Lexware
-# als Präfix) und Jahr. Ob Lexware zwei Rechnungs-Nummernkreise in einem Konto führt, ist nicht
-# dokumentiert: vor der ersten Rechnung mit dem Lexware-Support klären (README).
-RECHNUNGSNR = {"automotive": "FZ-2026-0001", "aviation": "AV-2026-0001"}
+# Ein gemeinsamer Rechnungs-Nummernkreis für beide Marken (Entscheidung 12.12.2026, ohne Klärung mit
+# dem Lexware-Support): rechtlich ausreichend, weil fortlaufend und eindeutig; die Marke zeigt das
+# Drucklayout. Kürzel „RE“ (Lexware erlaubt bis zu zwei Zeichen) und Jahr.
+RECHNUNGSNR = {"automotive": "RE-2026-0001", "aviation": "RE-2026-0002"}
 
 # Leitsätze wie auf der Website. „Perfektion liegt im Detail.“ von PaintFix festgelegt (05.12.2026).
 # PLATZHALTER: Der Aviation-Leitsatz folgt der Website (content/aviation.json, aT1/aT2) und wird

@@ -84,7 +84,7 @@ Next.js 16 weicht von älteren Versionen ab. Vor neuen APIs die Doku in `node_mo
 - Preise, Zusatzleistungen, Rechtsform, „nach Terminvereinbarung“ und Startseiten-Headline „Perfektion liegt im Detail.“ von PaintFix am 05.12.2026 festgelegt; keine Dellen- und Felgenreparatur, Fotoprotokoll nur bei umfangreicheren Aufträgen
 - Seiten je Leistung (Auftrag 04.11.2026): 4 Fahrzeug-Schwerpunkte, dazu Innenaufbereitung und Keramikversiegelung (24.11.2026, nicht auf der Startseite, `focusMore` in fahrzeug.json), und 3 Aviation-Bereiche (DE/EN) umgesetzt und verlinkt; Fahrzeugtexte am 03.12.2026 freigegeben, Aviation-Texte sind Entwürfe bis zur Freigabe
 - Redesign „Licht auf Lack“ (11/2026, vom Kunden gewählt): alle Fahrzeugseiten, Aviation-Typografie und -Hero, Share-Bilder; Bilder sind weiter KI-Platzhalter bis zum Shooting
-- Phase 6: SEO-Grundlagen umgesetzt (Icons, Share-Bilder, Sitemap, robots, Canonicals, hreflang, JSON-LD); Analytics cookielos über Vercel (03.12.2026); Impressum und Datenschutz offen
+- Phase 6: SEO-Grundlagen umgesetzt (Icons, Share-Bilder, Sitemap, robots, Canonicals, hreflang, JSON-LD); Analytics cookielos über Vercel (03.12.2026); Datenschutzerklärung als Entwurf in `content/datenschutz.ts` (12.12.2026, vor dem Launch prüfen lassen, bei neuen Funktionen anpassen); Impressum unvollständig
 - Phase 7 (echte Fotos, Launch): offen
 - Umzug geplant (Stand 05.12.2026): Anschrift nur in `content/site.ts` (Website, auch Aviation) und `geschaeftsausstattung/src/daten.py` ändern; Visitenkarten erst danach drucken
 

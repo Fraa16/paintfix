@@ -71,12 +71,11 @@ einstufig, Limousine & Kombi: 293,28 € netto + 55,72 € MwSt. = 349,00 €.
 Bank und Zahlungsziel sind noch Platzhalter (`src/daten.py`). Vor der ersten Rechnung mit dem
 Steuerberater abstimmen.
 
-**Nummernkreise:** Lexware vergibt je Belegart einen Nummernkreis mit einem Kürzel von bis zu zwei
-Zeichen; als Platzhalter gibt es nur `{JJJJ}`, `{JJ}` und `{MM}` (Lexware-Hilfe, Artikel 548053
-und 548680). Vorschlag für getrennte Kreise: `FZ-2026-0001` (Automotive) und `AV-2026-0001`
-(Aviation). Ob Lexware **zwei** Rechnungs-Nummernkreise in einem Konto führt, steht nicht in der
-Hilfe: beim Lexware-Support fragen. Geht es nicht, ist ein gemeinsamer Kreis für beide Marken
-rechtlich in Ordnung (fortlaufend und eindeutig); die Marke erkennt man am Drucklayout.
+**Nummernkreis:** Ein gemeinsamer Rechnungs-Nummernkreis für beide Marken, z. B. `RE-2026-0001`
+(Entscheidung 12.12.2026). Das ist rechtlich in Ordnung (fortlaufend und eindeutig); welche Marke
+eine Rechnung betrifft, zeigt das Drucklayout. Lexware erlaubt je Belegart ein Kürzel von bis zu
+zwei Zeichen und die Platzhalter `{JJJJ}`, `{JJ}` und `{MM}` (Lexware-Hilfe, Artikel 548053 und
+548680).
 
 **Aviation zweisprachig:** Titel, Einleitung, Positionen und Schlusstext schreibt man in Lexware
 frei, also auch zweisprachig (wie im Muster). Die festen Beschriftungen (Rechnungsnr., Menge,

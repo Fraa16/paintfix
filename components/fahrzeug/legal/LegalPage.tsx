@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
-import { PageStage, SectionRule } from "@/components/fahrzeug/design/ui";
-import { CarFacts, carContactRows } from "@/components/fahrzeug/Facts";
-import { site } from "@/content/site";
+import { PageStage } from "@/components/fahrzeug/design/ui";
 
 /**
  * Rechtliche Seiten im Fahrzeug-Stil: Seitenkopf auf Schwarz wie die übrigen Seiten (PageStage),
@@ -36,8 +34,7 @@ export function LegalPage({
   );
 }
 
-/** Hinweis auf noch fehlende Inhalte (README 3: Impressum und Datenschutz fehlen noch; AGB gibt es
- * nicht, Entscheidung 03.12.2026). */
+/** Hinweis auf noch fehlende Inhalte (Impressum; AGB gibt es nicht, Entscheidung 03.12.2026). */
 export function LegalNote({ title, children }: { title: string; children: ReactNode }) {
   return (
     <aside className="border border-car-line p-[clamp(24px,3vw,40px)]">
@@ -55,24 +52,5 @@ export function LegalGrid({ children }: { children: ReactNode }) {
     <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] items-start gap-x-[clamp(40px,6vw,96px)] gap-y-12">
       {children}
     </div>
-  );
-}
-
-/** Platzhalter-Hinweis mit Kontaktmöglichkeiten daneben (Datenschutz). */
-export function LegalContact({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <LegalGrid>
-      <LegalNote title={title}>{children}</LegalNote>
-      <div>
-        <SectionRule tone="light" label="Kontakt" />
-        <CarFacts
-          className="mt-8"
-          rows={[
-            ...carContactRows,
-            { label: "Anschrift", value: `${site.street}, ${site.postalCode}\u00A0${site.city}` },
-          ]}
-        />
-      </div>
-    </LegalGrid>
   );
 }
