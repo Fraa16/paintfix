@@ -238,3 +238,36 @@ test.describe("forms", () => {
     await expect(page.getByText("Bitte eine gültige E-Mail-Adresse eingeben.")).toBeVisible();
   });
 });
+
+test.describe("security and QR redirects", () => {
+  test("pages send the security headers and block foreign sources", async ({ request }) => {
+    for (const path of ["/", "/aviation", "/anfrage"]) {
+      const headers = (await request.get(path)).headers();
+      expect(headers["x-content-type-options"]).toBe("nosniff");
+      expect(headers["x-frame-options"]).toBe("DENY");
+      expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+      // Only a production build sends the CSP (next dev needs eval for hot reload).
+      const csp = headers["content-security-policy"];
+      if (csp) {
+        expect(csp).toContain("default-src 'self'");
+        expect(csp).toContain("frame-ancestors 'none'");
+        expect(csp).not.toContain("fonts.googleapis.com");
+      }
+    }
+  });
+
+  test("the QR paths on the business cards redirect temporarily, tagged for analytics", async ({
+    request,
+  }) => {
+    for (const [path, target] of [
+      ["/karte", "/?utm_source=visitenkarte"],
+      ["/aviation/karte", "/aviation?utm_source=visitenkarte"],
+    ] as const) {
+      const res = await request.get(path, { maxRedirects: 0 });
+      expect(res.status()).toBe(307);
+      expect(res.headers()["location"]).toContain(target);
+      // The target page itself answers.
+      expect((await request.get(path)).ok()).toBe(true);
+    }
+  });
+});

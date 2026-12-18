@@ -19,6 +19,8 @@ Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS v4 · ne
 
 Formulare: Server Actions in `lib/forms/actions.ts`, Regeln in `lib/forms/rules.ts` (Browser und Server, ohne Zod), Zod nur auf dem Server (`lib/forms/schemas.ts`). Mailversand über die Resend-API (`lib/forms/mail.ts`, Umgebungsvariablen siehe `.env.example`); ohne Einrichtung meldet die Produktion einen Fehler mit Telefonnummer, nie einen Scheinerfolg. Spam-Schutz: Honeypot + Mindest-Ausfüllzeit (`components/shared/FormGuard.tsx`), kein Cloudflare Turnstile (Drittanbieter-Request, Regel 10).
 
+Sicherheit: Header und Content Security Policy in `next.config.ts` (CSP nur in Produktion, nur eigene Quellen; macht Regel 10 zur Browser-Regel, ein Fremd-Request fällt in den Tests als Konsolenfehler auf). Neue Quellen nie dort freischalten, ohne Einwilligung zu klären.
+
 Analytics: Vercel Web Analytics (`@vercel/analytics`, cookielos, Skript von der eigenen Domain) in beiden Root-Layouts, nur bei `VERCEL=1`; muss in der Datenschutzerklärung stehen.
 
 Next.js 16 weicht von älteren Versionen ab. Vor neuen APIs die Doku in `node_modules/next/dist/docs/` lesen.

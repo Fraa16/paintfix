@@ -32,7 +32,7 @@ Zahlungsziel, Aviation-Leitsatz).
   Anschrift steht auf der Rückseite. Neue Anschrift in `src/daten.py` eintragen und neu erzeugen;
   Briefpapier und Protokolle ebenso.
 - Die markierte Fläche auf der Rückseite bekommt den QR-Code, sobald die Domain feststeht. Er
-  zeigt auf einen kurzen Pfad (z. B. `/karte`), der auf die Startseite weiterleitet: So muss nie
+  zeigt auf `/karte` bzw. `/aviation/karte` (Weiterleitung in `next.config.ts`, steht seit 11.12.2026): So muss nie
   neu gedruckt werden, wenn sich eine Seite ändert, und die Analytics zählen Besuche von der Karte.
 - Leitsatz Automotive „Perfektion liegt im Detail.“ (festgelegt 05.12.2026). Der Aviation-Leitsatz
   folgt der Website und ist offen; vor dem Druck der Aviation-Karte ersetzen.
